@@ -1,0 +1,271 @@
+---
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const labels: Record<string, Record<string, string>> = {
+  en: { title: 'BRICS AI Quiz', subtitle: 'Which BRICS country does this AI fact describe?', score: 'Score', of: 'of', correct: 'Correct!', wrong: 'Wrong!', theAnswer: 'The answer is', playAgain: 'Play Again', next: 'Next Question', finalScore: 'Final Score', great: 'Excellent knowledge of BRICS AI!', good: 'Good understanding of BRICS AI!', tryHarder: 'Keep learning about BRICS AI!' },
+  es: { title: 'Quiz de IA BRICS', subtitle: 'A cual pais BRICS se refiere este dato sobre IA?', score: 'Puntos', of: 'de', correct: 'Correcto!', wrong: 'Incorrecto!', theAnswer: 'La respuesta es', playAgain: 'Jugar de Nuevo', next: 'Siguiente Pregunta', finalScore: 'Puntaje Final', great: 'Excelente conocimiento de IA en BRICS!', good: 'Buen entendimiento de IA en BRICS!', tryHarder: 'Sigue aprendiendo sobre IA en BRICS!' },
+  zh: { title: '金砖AI问答', subtitle: '这个AI事实描述的是哪个金砖国家?', score: '得分', of: '/', correct: '正确!', wrong: '错误!', theAnswer: '答案是', playAgain: '再玩一次', next: '下一题', finalScore: '最终得分', great: '对金砖AI了如指掌!', good: '对金砖AI有很好的了解!', tryHarder: '继续学习金砖AI知识!' },
+  ru: { title: 'Викторина: ИИ в БРИКС', subtitle: 'К какой стране БРИКС относится этот факт об ИИ?', score: 'Счёт', of: 'из', correct: 'Верно!', wrong: 'Неверно!', theAnswer: 'Ответ:', playAgain: 'Играть снова', next: 'Следующий вопрос', finalScore: 'Итоговый счёт', great: 'Отличное знание ИИ в БРИКС!', good: 'Хорошее понимание ИИ в БРИКС!', tryHarder: 'Продолжайте изучать ИИ в БРИКС!' },
+  pt: { title: 'Quiz de IA BRICS', subtitle: 'A qual pais BRICS este fato sobre IA se refere?', score: 'Pontos', of: 'de', correct: 'Correto!', wrong: 'Errado!', theAnswer: 'A resposta e', playAgain: 'Jogar Novamente', next: 'Proxima Pergunta', finalScore: 'Pontuacao Final', great: 'Excelente conhecimento de IA nos BRICS!', good: 'Bom entendimento de IA nos BRICS!', tryHarder: 'Continue aprendendo sobre IA nos BRICS!' },
+  ar: { title: 'اختبار الذكاء الاصطناعي في بريكس', subtitle: 'الى اي دولة بريكس تشير هذه الحقيقة عن الذكاء الاصطناعي؟', score: 'النقاط', of: 'من', correct: 'صحيح!', wrong: 'خطا!', theAnswer: 'الاجابة هي', playAgain: 'العب مرة اخرى', next: 'السؤال التالي', finalScore: 'النتيجة النهائية', great: 'معرفة ممتازة بالذكاء الاصطناعي في بريكس!', good: 'فهم جيد للذكاء الاصطناعي في بريكس!', tryHarder: 'واصل التعلم عن الذكاء الاصطناعي في بريكس!' },
+};
+const t = labels[lang] || labels.en;
+const tJson = JSON.stringify(t);
+---
+
+<section class="aq-section" id="ai-quiz">
+  <div class="aq-container">
+    <h2 class="aq-title">{t.title}</h2>
+    <p class="aq-subtitle">{t.subtitle}</p>
+
+    <div class="aq-score-bar">
+      <span class="aq-score-label">{t.score}: <strong id="aq-score">0</strong> <span id="aq-of-total"></span></span>
+      <div class="aq-progress-wrap">
+        <div class="aq-progress-bar" id="aq-progress"></div>
+      </div>
+    </div>
+
+    <div class="aq-question-card" id="aq-question-card">
+      <p class="aq-question-text" id="aq-question"></p>
+      <div class="aq-options" id="aq-options"></div>
+      <div class="aq-feedback aq-hidden" id="aq-feedback"></div>
+      <button class="aq-btn-next aq-hidden" id="aq-next">{t.next}</button>
+    </div>
+
+    <div class="aq-final aq-hidden" id="aq-final">
+      <div class="aq-final-score" id="aq-final-score"></div>
+      <p class="aq-final-msg" id="aq-final-msg"></p>
+      <button class="aq-btn-play" onclick="location.reload()">{t.playAgain}</button>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ tJson, lang }}>
+const t = JSON.parse(tJson);
+
+const questions = [
+  { q: { en: "This country's AI company DeepSeek released an open-source model rivaling GPT-4 in early 2025.", es: "La empresa de IA DeepSeek de este pais lanzo un modelo open-source que rivalizaba con GPT-4 a principios de 2025.", zh: "该国AI公司DeepSeek在2025年初发布了一个可与GPT-4匹敌的开源模型。", ru: "Компания DeepSeek из этой страны выпустила в начале 2025 года открытую модель, конкурирующую с GPT-4.", pt: "A empresa de IA DeepSeek deste pais lancou um modelo open-source rivalizando com o GPT-4 no inicio de 2025.", ar: "شركة الذكاء الاصطناعي DeepSeek من هذا البلد اطلقت نموذجا مفتوح المصدر ينافس GPT-4 في اوائل 2025." }, a: "china" },
+  { q: { en: "This country has the world's largest IT services industry and is pivoting massively toward AI.", es: "Este pais tiene la mayor industria de servicios de TI del mundo y esta girando masivamente hacia la IA.", zh: "该国拥有全球最大的IT服务产业，正大规模转向人工智能。", ru: "Эта страна обладает крупнейшей в мире индустрией ИТ-услуг и активно переориентируется на ИИ.", pt: "Este pais tem a maior industria de servicos de TI do mundo e esta se voltando massivamente para a IA.", ar: "هذا البلد لديه اكبر صناعة خدمات تكنولوجيا المعلومات في العالم ويتجه بشكل كبير نحو الذكاء الاصطناعي." }, a: "india" },
+  { q: { en: "Yandex, this country's largest tech company, developed the YandexGPT family of language models.", es: "Yandex, la mayor empresa tecnologica de este pais, desarrollo la familia de modelos de lenguaje YandexGPT.", zh: "该国最大的科技公司Yandex开发了YandexGPT系列语言模型。", ru: "Яндекс, крупнейшая технологическая компания этой страны, разработал семейство языковых моделей YandexGPT.", pt: "A Yandex, maior empresa de tecnologia deste pais, desenvolveu a familia de modelos de linguagem YandexGPT.", ar: "ياندكس اكبر شركة تكنولوجيا في هذا البلد طورت عائلة نماذج اللغة YandexGPT." }, a: "russia" },
+  { q: { en: "This country uses AI extensively in precision agriculture and is a leader in Portuguese-language AI models.", es: "Este pais usa IA extensamente en agricultura de precision y es lider en modelos de IA en idioma portugues.", zh: "该国在精准农业中广泛使用AI，并且是葡萄牙语AI模型的领导者。", ru: "Эта страна активно использует ИИ в точном земледелии и лидирует в создании ИИ-моделей на португальском языке.", pt: "Este pais usa IA extensivamente em agricultura de precisao e e lider em modelos de IA em lingua portuguesa.", ar: "هذا البلد يستخدم الذكاء الاصطناعي بشكل مكثف في الزراعة الدقيقة وهو رائد في نماذج الذكاء الاصطناعي باللغة البرتغالية." }, a: "brazil" },
+  { q: { en: "This country's Baidu developed the ERNIE large language model series to compete with ChatGPT.", es: "Baidu de este pais desarrollo la serie de modelos de lenguaje ERNIE para competir con ChatGPT.", zh: "该国的百度开发了文心大模型系列来与ChatGPT竞争。", ru: "Компания Baidu из этой страны разработала серию больших языковых моделей ERNIE для конкуренции с ChatGPT.", pt: "A Baidu deste pais desenvolveu a serie de modelos de linguagem ERNIE para competir com o ChatGPT.", ar: "شركة بايدو من هذا البلد طورت سلسلة نماذج اللغة الكبيرة ERNIE لمنافسة ChatGPT." }, a: "china" },
+  { q: { en: "This country's national AI strategy aims for top-5 global AI standing by 2030, led by its Sber conglomerate.", es: "La estrategia nacional de IA de este pais apunta a estar entre los 5 primeros mundiales en IA para 2030, liderada por el conglomerado Sber.", zh: "该国的国家AI战略目标是到2030年进入全球AI前五，由Sber集团主导。", ru: "Национальная стратегия ИИ этой страны нацелена на вхождение в топ-5 мировых лидеров к 2030 году во главе со Сбером.", pt: "A estrategia nacional de IA deste pais visa estar entre os 5 primeiros globais em IA ate 2030, liderada pelo conglomerado Sber.", ar: "استراتيجية الذكاء الاصطناعي الوطنية لهذا البلد تهدف الى ان يكون ضمن اول 5 عالميا في الذكاء الاصطناعي بحلول 2030 بقيادة مجموعة Sber." }, a: "russia" },
+  { q: { en: "The 'Digital India' initiative in this country includes a dedicated AI mission with $1.2 billion in funding.", es: "La iniciativa 'Digital India' de este pais incluye una mision dedicada de IA con $1.200 millones en financiamiento.", zh: "该国的'数字印度'计划包含一个专门的AI任务，拨款12亿美元。", ru: "Инициатива 'Цифровая Индия' этой страны включает специальную миссию по ИИ с финансированием $1,2 млрд.", pt: "A iniciativa 'Digital India' deste pais inclui uma missao dedicada de IA com US$ 1,2 bilhao em financiamento.", ar: "مبادرة 'الهند الرقمية' في هذا البلد تشمل مهمة مخصصة للذكاء الاصطناعي بتمويل 1.2 مليار دولار." }, a: "india" },
+  { q: { en: "This country approved its AI regulatory framework in 2024, becoming the first in Latin America to do so.", es: "Este pais aprobo su marco regulatorio de IA en 2024, siendo el primero en America Latina en hacerlo.", zh: "该国在2024年通过了AI监管框架，成为拉丁美洲第一个这样做的国家。", ru: "Эта страна одобрила нормативную базу для ИИ в 2024 году, став первой в Латинской Америке.", pt: "Este pais aprovou seu marco regulatorio de IA em 2024, sendo o primeiro na America Latina a faze-lo.", ar: "هذا البلد وافق على اطاره التنظيمي للذكاء الاصطناعي في 2024 ليصبح اول دولة في امريكا اللاتينية تفعل ذلك." }, a: "brazil" },
+  { q: { en: "Alibaba Cloud's Qwen and Tongyi Qianwen AI models were developed in this country.", es: "Los modelos de IA Qwen y Tongyi Qianwen de Alibaba Cloud fueron desarrollados en este pais.", zh: "阿里云的通义千问AI模型在该国开发。", ru: "Модели ИИ Qwen и Tongyi Qianwen от Alibaba Cloud были разработаны в этой стране.", pt: "Os modelos de IA Qwen e Tongyi Qianwen da Alibaba Cloud foram desenvolvidos neste pais.", ar: "نماذج الذكاء الاصطناعي Qwen وTongyi Qianwen من Alibaba Cloud تم تطويرها في هذا البلد." }, a: "china" },
+  { q: { en: "This country's government restricted AI chip exports in response to US sanctions, accelerating domestic chip development.", es: "El gobierno de este pais restringio las exportaciones de chips de IA en respuesta a las sanciones de EE.UU., acelerando el desarrollo domestico de chips.", zh: "该国政府在美国制裁下加速了国产AI芯片的开发。", ru: "Правительство этой страны ускорило разработку отечественных ИИ-чипов в ответ на санкции США.", pt: "O governo deste pais acelerou o desenvolvimento domestico de chips de IA em resposta as sancoes dos EUA.", ar: "حكومة هذا البلد سرعت تطوير رقائق الذكاء الاصطناعي المحلية استجابة للعقوبات الامريكية." }, a: "china" },
+  { q: { en: "This country's Infosys and TCS are among the world's largest AI services providers by revenue.", es: "Infosys y TCS de este pais estan entre los mayores proveedores de servicios de IA del mundo por ingresos.", zh: "该国的Infosys和TCS按收入计算是全球最大的AI服务提供商之一。", ru: "Infosys и TCS из этой страны — одни из крупнейших в мире поставщиков ИИ-услуг по выручке.", pt: "Infosys e TCS deste pais estao entre os maiores provedores de servicos de IA do mundo por receita.", ar: "شركتا Infosys وTCS من هذا البلد من بين اكبر مزودي خدمات الذكاء الاصطناعي في العالم من حيث الايرادات." }, a: "india" },
+  { q: { en: "Western sanctions pushed this country to develop sovereign AI infrastructure independent of US cloud providers.", es: "Las sanciones occidentales empujaron a este pais a desarrollar infraestructura de IA soberana independiente de proveedores cloud de EE.UU.", zh: "西方制裁推动该国开发独立于美国云提供商的主权AI基础设施。", ru: "Западные санкции подтолкнули эту страну к созданию суверенной ИИ-инфраструктуры, независимой от американских облачных провайдеров.", pt: "As sancoes ocidentais levaram este pais a desenvolver infraestrutura de IA soberana independente de provedores de nuvem dos EUA.", ar: "دفعت العقوبات الغربية هذا البلد لتطوير بنية تحتية سيادية للذكاء الاصطناعي مستقلة عن مزودي السحابة الامريكيين." }, a: "russia" },
+  { q: { en: "This country hosts IIT institutions that produce more AI researchers annually than any other BRICS nation.", es: "Este pais alberga instituciones IIT que producen mas investigadores de IA anualmente que cualquier otra nacion BRICS.", zh: "该国的IIT院校每年培养的AI研究人员多于其他任何金砖国家。", ru: "В этой стране институты IIT выпускают больше исследователей ИИ ежегодно, чем любая другая страна БРИКС.", pt: "Este pais abriga instituicoes IIT que produzem mais pesquisadores de IA anualmente do que qualquer outra nacao BRICS.", ar: "هذا البلد يستضيف مؤسسات IIT التي تنتج باحثين في الذكاء الاصطناعي سنويا اكثر من اي دولة بريكس اخرى." }, a: "india" },
+  { q: { en: "This country's fintech sector uses AI for credit scoring of 200+ million unbanked citizens.", es: "El sector fintech de este pais usa IA para calificacion crediticia de mas de 200 millones de ciudadanos sin bancarizar.", zh: "该国的金融科技行业使用AI为2亿多无银行账户的公民进行信用评分。", ru: "Финтех-сектор этой страны использует ИИ для кредитного скоринга более 200 млн граждан без банковских счетов.", pt: "O setor fintech deste pais usa IA para pontuacao de credito de mais de 200 milhoes de cidadaos sem conta bancaria.", ar: "قطاع التكنولوجيا المالية في هذا البلد يستخدم الذكاء الاصطناعي لتسجيل الائتمان لاكثر من 200 مليون مواطن بدون حسابات مصرفية." }, a: "brazil" },
+];
+
+const countries = {
+  china: { flag: "\u{1F1E8}\u{1F1F3}", name: { en: "China", es: "China", zh: "中国", ru: "Китай", pt: "China", ar: "الصين" } },
+  india: { flag: "\u{1F1EE}\u{1F1F3}", name: { en: "India", es: "India", zh: "印度", ru: "Индия", pt: "Índia", ar: "الهند" } },
+  russia: { flag: "\u{1F1F7}\u{1F1FA}", name: { en: "Russia", es: "Rusia", zh: "俄罗斯", ru: "Россия", pt: "Rússia", ar: "روسيا" } },
+  brazil: { flag: "\u{1F1E7}\u{1F1F7}", name: { en: "Brazil", es: "Brasil", zh: "巴西", ru: "Бразилия", pt: "Brasil", ar: "البرازيل" } },
+};
+
+let currentQ = 0;
+let score = 0;
+let shuffled = [];
+let answered = false;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function init() {
+  shuffled = shuffle(questions);
+  currentQ = 0;
+  score = 0;
+  answered = false;
+  document.getElementById('aq-score').textContent = '0';
+  document.getElementById('aq-final').classList.add('aq-hidden');
+  document.getElementById('aq-question-card').classList.remove('aq-hidden');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = shuffled[currentQ];
+  document.getElementById('aq-question').textContent = q.q[lang] || q.q.en;
+  document.getElementById('aq-of-total').textContent = t.of + ' ' + shuffled.length;
+  document.getElementById('aq-feedback').classList.add('aq-hidden');
+  document.getElementById('aq-next').classList.add('aq-hidden');
+
+  const progress = ((currentQ) / shuffled.length) * 100;
+  document.getElementById('aq-progress').style.width = progress + '%';
+
+  const optBox = document.getElementById('aq-options');
+  const keys = shuffle(Object.keys(countries));
+  optBox.innerHTML = keys.map(k => {
+    const c = countries[k];
+    return '<button class="aq-opt" data-answer="' + k + '">' + c.flag + ' ' + (c.name[lang] || c.name.en) + '</button>';
+  }).join('');
+
+  optBox.querySelectorAll('.aq-opt').forEach(btn => {
+    btn.addEventListener('click', function() { checkAnswer(this.dataset.answer); });
+  });
+}
+
+function checkAnswer(selected) {
+  if (answered) return;
+  answered = true;
+  const q = shuffled[currentQ];
+  const correct = q.a;
+  const fb = document.getElementById('aq-feedback');
+  fb.classList.remove('aq-hidden');
+
+  const opts = document.querySelectorAll('.aq-opt');
+  opts.forEach(btn => {
+    if (btn.dataset.answer === correct) {
+      btn.classList.add('aq-opt-correct');
+    } else if (btn.dataset.answer === selected && selected !== correct) {
+      btn.classList.add('aq-opt-wrong');
+    }
+    btn.disabled = true;
+  });
+
+  if (selected === correct) {
+    score++;
+    document.getElementById('aq-score').textContent = score;
+    fb.textContent = t.correct;
+    fb.className = 'aq-feedback aq-fb-correct';
+  } else {
+    const cName = countries[correct].name[lang] || countries[correct].name.en;
+    fb.textContent = t.wrong + ' ' + t.theAnswer + ' ' + countries[correct].flag + ' ' + cName;
+    fb.className = 'aq-feedback aq-fb-wrong';
+  }
+
+  document.getElementById('aq-next').classList.remove('aq-hidden');
+}
+
+document.getElementById('aq-next').addEventListener('click', function() {
+  currentQ++;
+  if (currentQ >= shuffled.length) {
+    showFinal();
+  } else {
+    renderQuestion();
+  }
+});
+
+function showFinal() {
+  document.getElementById('aq-question-card').classList.add('aq-hidden');
+  const fin = document.getElementById('aq-final');
+  fin.classList.remove('aq-hidden');
+  document.getElementById('aq-final-score').textContent = score + ' ' + t.of + ' ' + shuffled.length;
+  document.getElementById('aq-progress').style.width = '100%';
+
+  const pct = score / shuffled.length;
+  let msg = t.tryHarder;
+  if (pct >= 0.8) msg = t.great;
+  else if (pct >= 0.5) msg = t.good;
+  document.getElementById('aq-final-msg').textContent = msg;
+}
+
+init();
+</script>
+
+<style>
+  .aq-section {
+    padding: 50px 0;
+    background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(100,150,255,.03));
+    border-top: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    font-family: -apple-system, sans-serif;
+  }
+  .aq-container { max-width: 640px; margin: 0 auto; padding: 0 20px; text-align: center; }
+  .aq-title {
+    font-size: 1.8rem; font-weight: 800; margin-bottom: 8px;
+    background: linear-gradient(135deg, #6366f1, #3b82f6, #06b6d4);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .aq-subtitle { color: rgba(255,255,255,.5); margin-bottom: 24px; font-size: .95rem; }
+  .aq-score-bar {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 24px;
+  }
+  .aq-score-label { color: rgba(255,255,255,.6); font-size: .9rem; white-space: nowrap; }
+  .aq-score-label strong { color: #6366f1; font-size: 1.1rem; }
+  .aq-progress-wrap {
+    flex: 1; height: 6px; background: rgba(255,255,255,.08); border-radius: 3px; overflow: hidden;
+  }
+  .aq-progress-bar {
+    height: 100%; width: 0; background: linear-gradient(90deg, #6366f1, #3b82f6);
+    border-radius: 3px; transition: width .4s ease;
+  }
+  .aq-question-card {
+    padding: 32px 24px; background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1); border-radius: 16px;
+  }
+  .aq-question-text {
+    font-size: 1.1rem; color: rgba(255,255,255,.9); line-height: 1.6;
+    margin-bottom: 24px; min-height: 60px;
+  }
+  .aq-options {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;
+  }
+  .aq-opt {
+    padding: 14px 12px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.04);
+    color: rgba(255,255,255,.85); font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all .2s; text-align: center;
+  }
+  .aq-opt:hover:not(:disabled) {
+    border-color: rgba(99,102,241,.5); background: rgba(99,102,241,.1);
+    transform: translateY(-2px);
+  }
+  .aq-opt:disabled { cursor: default; opacity: .7; }
+  .aq-opt-correct {
+    border-color: rgba(34,197,94,.6) !important;
+    background: rgba(34,197,94,.15) !important;
+    color: #4ade80 !important;
+    opacity: 1 !important;
+  }
+  .aq-opt-wrong {
+    border-color: rgba(239,68,68,.6) !important;
+    background: rgba(239,68,68,.15) !important;
+    color: #f87171 !important;
+    opacity: 1 !important;
+  }
+  .aq-hidden { display: none !important; }
+  .aq-feedback {
+    padding: 12px 20px; border-radius: 10px; font-weight: 700;
+    font-size: .95rem; margin-bottom: 12px;
+  }
+  .aq-fb-correct { background: rgba(34,197,94,.12); color: #4ade80; border: 1px solid rgba(34,197,94,.3); }
+  .aq-fb-wrong { background: rgba(239,68,68,.12); color: #f87171; border: 1px solid rgba(239,68,68,.3); }
+  .aq-btn-next {
+    padding: 12px 28px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2);
+    background: transparent; color: rgba(255,255,255,.7); cursor: pointer;
+    font-weight: 600; font-size: .95rem; transition: all .2s;
+  }
+  .aq-btn-next:hover { border-color: rgba(99,102,241,.5); color: #fff; }
+  .aq-final { margin-top: 24px; }
+  .aq-final-score {
+    font-size: 3rem; font-weight: 800;
+    background: linear-gradient(135deg, #6366f1, #3b82f6);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 12px;
+  }
+  .aq-final-msg { color: rgba(255,255,255,.6); font-size: 1.1rem; margin-bottom: 24px; }
+  .aq-btn-play {
+    padding: 14px 32px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, #6366f1, #3b82f6); color: #fff;
+    font-weight: 700; font-size: 1rem; cursor: pointer; transition: all .2s;
+  }
+  .aq-btn-play:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(99,102,241,.3); }
+  @media (max-width: 480px) {
+    .aq-options { grid-template-columns: 1fr; }
+    .aq-question-text { font-size: 1rem; }
+  }
+</style>

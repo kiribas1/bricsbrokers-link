@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AiQuiz from '../../components/AiQuiz.astro';
+import WeeklyNews from '../../components/WeeklyNews.astro';
+---
+
+<BaseLayout
+  title="ИИ в БРИКС | Стратегии искусственного интеллекта стран БРИКС"
+  description="Узнайте, как страны БРИКС формируют будущее искусственного интеллекта — стратегии, компании, регулирование, инвестиции и гонка ИИ между Китаем, Индией, Россией, Бразилией и ЮАР."
+  lang="ru"
+>
+  <Fragment slot="logo">ИИ в БРИКС</Fragment>
+  <Fragment slot="footer-name">ИИ в БРИКС — Искусственный интеллект в странах БРИКС</Fragment>
+
+  <section class="bb-hero">
+    <div class="bb-hero-bg"></div>
+    <div class="bb-hero-overlay"></div>
+    <div class="bb-hero-content">
+      <h1 class="bb-title">ИИ в БРИКС</h1>
+      <p class="bb-tagline">Как страны БРИКС формируют будущее искусственного интеллекта</p>
+      <p class="bb-lead">От DeepSeek до GigaChat, от ИИ-стартапов Бангалора до вычислительных кластеров Пекина — страны БРИКС создают суверенные ИИ-экосистемы, бросающие вызов западному доминированию. Исследуйте стратегии, компании и конкуренцию, движущие эту трансформацию.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">Рекламное место - Google AdSense</div>
+
+  <div class="card-grid">
+    <article class="card">
+      <h2>Доминирование Китая в ИИ</h2>
+      <p>Родина Baidu, Alibaba, Tencent и DeepSeek, Китай лидирует в БРИКС по исследованиям и внедрению ИИ. Государственные планы развития ИИ, масштабные инвестиции в вычисления, разработка отечественных ИИ-чипов и строгое регулирование делают Китай ИИ-державой Глобального Юга.</p>
+    </article>
+    <article class="card">
+      <h2>ИИ-бум в Индии</h2>
+      <p>Крупнейшая в мире индустрия ИТ-услуг активно переориентируется на ИИ. Миссия Digital India AI, процветающая экосистема стартапов с компаниями Krutrim и Sarvam AI, а также мощный поток талантов из институтов IIT подпитывают ИИ-амбиции Индии.</p>
+    </article>
+    <article class="card">
+      <h2>Стратегия ИИ России</h2>
+      <p>Под руководством Яндекса и GigaChat от Сбера Россия реализует национальную стратегию ИИ с целью войти в топ-5 мировых лидеров к 2030 году. Западные санкции ускорили разработку отечественных ИИ-чипов и суверенной облачной инфраструктуры.</p>
+    </article>
+    <article class="card">
+      <h2>ИИ-экосистема Бразилии</h2>
+      <p>Бразилия лидирует в Латинской Америке по регулированию ИИ, приняв комплексную нормативную базу в 2024 году. ИИ трансформирует точное земледелие и финтех, охватывая кредитным скорингом более 200 млн граждан без банковских счетов. Модели ИИ на португальском языке — растущий приоритет.</p>
+    </article>
+    <article class="card">
+      <h2>Сотрудничество БРИКС в ИИ</h2>
+      <p>Исследовательский альянс БРИКС по ИИ объединяет страны-члены для совместных исследований в сельском хозяйстве, здравоохранении и климатическом моделировании. Хартия этики ИИ регулирует суверенитет данных и трансграничное управление, а мультиязычные модели ИИ обслуживают все языки БРИКС.</p>
+    </article>
+    <article class="card">
+      <h2>Инвестиции и таланты в ИИ</h2>
+      <p>Китай ежегодно готовит 500 000 ИИ-инженеров. ИИ-стартапы Индии привлекают $15 млрд в год. Венчурный капитал течёт в ИИ БРИКС рекордными темпами, а утечка мозгов остаётся вызовом для ведущих исследователей, балансирующих между БРИКС и Западом.</p>
+    </article>
+  </div>
+
+  <div class="ad-slot">Рекламное место - Google AdSense</div>
+
+  <AiQuiz lang="ru" />
+
+  <div class="ad-slot">Ad Space</div>
+
+  <WeeklyNews lang="ru" />
+
+  <div class="ad-slot">Ad Space</div>
+</BaseLayout>
+
+<style>
+  .bb-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: -40px -20px 0;
+    padding: 0;
+  }
+  .bb-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('/images/bricsbrother.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .bb-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0,0,0,.55) 0%,
+      rgba(0,0,0,.7) 50%,
+      rgba(0,0,0,.85) 100%
+    );
+  }
+  .bb-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    padding: 40px 24px;
+  }
+  .bb-title {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 20px rgba(0,0,0,.5);
+    letter-spacing: -.02em;
+    line-height: 1.1;
+  }
+  .bb-tagline {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: rgba(255,255,255,.95);
+    margin-bottom: 16px;
+    text-shadow: 0 2px 10px rgba(0,0,0,.4);
+  }
+  .bb-lead {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,.8);
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+    text-shadow: 0 1px 6px rgba(0,0,0,.3);
+  }
+  @media (max-width: 640px) {
+    .bb-title { font-size: 2.4rem; }
+    .bb-tagline { font-size: 1.1rem; }
+    .bb-lead { font-size: 1rem; }
+  }
+</style>

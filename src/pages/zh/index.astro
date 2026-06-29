@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AiQuiz from '../../components/AiQuiz.astro';
+import WeeklyNews from '../../components/WeeklyNews.astro';
+---
+
+<BaseLayout
+  title="金砖国家的人工智能 | 金砖国家AI战略与竞争"
+  description="探索金砖国家如何塑造人工智能的未来——战略、企业、监管、投资以及中国、印度、俄罗斯、巴西和南非之间的AI竞赛。"
+  lang="zh"
+>
+  <Fragment slot="logo">金砖国家AI</Fragment>
+  <Fragment slot="footer-name">金砖国家AI — 金砖国家的人工智能</Fragment>
+
+  <section class="bb-hero">
+    <div class="bb-hero-bg"></div>
+    <div class="bb-hero-overlay"></div>
+    <div class="bb-hero-content">
+      <h1 class="bb-title">金砖国家的AI</h1>
+      <p class="bb-tagline">金砖国家如何塑造人工智能的未来</p>
+      <p class="bb-lead">从DeepSeek到GigaChat,从班加罗尔的AI初创企业到北京的算力集群——金砖国家正在构建挑战西方主导地位的主权AI生态系统。探索推动这一转型的战略、企业和竞争。</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">广告位 - Google AdSense</div>
+
+  <div class="card-grid">
+    <article class="card">
+      <h2>中国的AI主导地位</h2>
+      <p>作为百度、阿里巴巴、腾讯和DeepSeek的所在地,中国在金砖国家中引领AI研发和部署。政府支持的AI计划、大规模算力投资、国产AI芯片研发和严格监管使中国成为全球南方的AI强国。</p>
+    </article>
+    <article class="card">
+      <h2>印度的AI热潮</h2>
+      <p>全球最大的IT服务产业正大幅转向AI。数字印度AI使命、以Krutrim和Sarvam AI等公司为代表的蓬勃创业生态系统,以及IIT院校的庞大人才输送管道正推动印度的AI雄心。</p>
+    </article>
+    <article class="card">
+      <h2>俄罗斯的AI战略</h2>
+      <p>以Yandex和Sber的GigaChat为引领,俄罗斯推行国家AI战略,目标是到2030年跻身全球前五。西方制裁加速了国产AI芯片开发和主权云基础设施建设,打造了自主可控的AI生态系统。</p>
+    </article>
+    <article class="card">
+      <h2>巴西的AI生态</h2>
+      <p>巴西在AI监管方面领先拉丁美洲,于2024年通过了全面的监管框架。AI正在改变精准农业和金融科技,信用评分覆盖超过2亿无银行账户的公民。葡萄牙语AI模型是日益增长的关注焦点。</p>
+    </article>
+    <article class="card">
+      <h2>金砖AI合作</h2>
+      <p>金砖AI研究联盟将成员国聚集在一起,在农业、医疗和气候建模领域开展联合研究。AI伦理宪章涉及数据主权和跨境治理,多语言AI模型服务于所有金砖国家语言。</p>
+    </article>
+    <article class="card">
+      <h2>AI投资与人才</h2>
+      <p>中国每年培养50万AI工程师。印度AI初创企业每年吸引150亿美元的资金。风险投资以创纪录的速度流入金砖AI领域,而人才流失仍是顶级研究人员在金砖国家与西方之间权衡机遇时面临的挑战。</p>
+    </article>
+  </div>
+
+  <div class="ad-slot">广告位 - Google AdSense</div>
+
+  <AiQuiz lang="zh" />
+
+  <div class="ad-slot">Ad Space</div>
+
+  <WeeklyNews lang="zh" />
+
+  <div class="ad-slot">Ad Space</div>
+</BaseLayout>
+
+<style>
+  .bb-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: -40px -20px 0;
+    padding: 0;
+  }
+  .bb-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('/images/bricsbrother.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .bb-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0,0,0,.55) 0%,
+      rgba(0,0,0,.7) 50%,
+      rgba(0,0,0,.85) 100%
+    );
+  }
+  .bb-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    padding: 40px 24px;
+  }
+  .bb-title {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 20px rgba(0,0,0,.5);
+    letter-spacing: -.02em;
+    line-height: 1.1;
+  }
+  .bb-tagline {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: rgba(255,255,255,.95);
+    margin-bottom: 16px;
+    text-shadow: 0 2px 10px rgba(0,0,0,.4);
+  }
+  .bb-lead {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,.8);
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+    text-shadow: 0 1px 6px rgba(0,0,0,.3);
+  }
+  @media (max-width: 640px) {
+    .bb-title { font-size: 2.4rem; }
+    .bb-tagline { font-size: 1.1rem; }
+    .bb-lead { font-size: 1rem; }
+  }
+</style>

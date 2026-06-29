@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AiQuiz from '../../components/AiQuiz.astro';
+import WeeklyNews from '../../components/WeeklyNews.astro';
+---
+
+<BaseLayout
+  title="IA nos BRICS | Estrategias de Inteligencia Artificial nas Nacoes BRICS"
+  description="Explore como os paises BRICS estao moldando o futuro da inteligencia artificial — estrategias, empresas, regulamentacoes, investimentos e a corrida de IA entre China, India, Russia, Brasil e Africa do Sul."
+  lang="pt"
+>
+  <Fragment slot="logo">IA nos BRICS</Fragment>
+  <Fragment slot="footer-name">IA nos BRICS — Inteligencia Artificial nas Nacoes BRICS</Fragment>
+
+  <section class="bb-hero">
+    <div class="bb-hero-bg"></div>
+    <div class="bb-hero-overlay"></div>
+    <div class="bb-hero-content">
+      <h1 class="bb-title">IA nos BRICS</h1>
+      <p class="bb-tagline">Como as nacoes BRICS estao moldando o futuro da Inteligencia Artificial</p>
+      <p class="bb-lead">De DeepSeek a GigaChat, das startups de IA de Bangalore aos clusters de computacao de Pequim — os paises BRICS estao construindo ecossistemas de IA soberanos que desafiam a dominancia ocidental. Explore as estrategias, empresas e competicao que impulsionam essa transformacao.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">Espaco Publicitario - Google AdSense</div>
+
+  <div class="card-grid">
+    <article class="card">
+      <h2>Dominio da China em IA</h2>
+      <p>Lar de Baidu, Alibaba, Tencent e DeepSeek, a China lidera os BRICS em pesquisa e implementacao de IA. Planos governamentais de IA, investimentos massivos em computacao, desenvolvimento domestico de chips de IA e regulamentacao rigorosa fazem da China a potencia de IA do Sul Global.</p>
+    </article>
+    <article class="card">
+      <h2>O Boom de IA da India</h2>
+      <p>A maior industria de servicos de TI do mundo esta se voltando fortemente para a IA. A Missao Digital India AI, um ecossistema prospero de startups com empresas como Krutrim e Sarvam AI, e um enorme fluxo de talentos das instituicoes IIT impulsionam as ambicoes de IA da India.</p>
+    </article>
+    <article class="card">
+      <h2>Estrategia de IA da Russia</h2>
+      <p>Liderada por Yandex e GigaChat da Sber, a Russia busca uma estrategia nacional de IA visando estar entre os 5 primeiros globais ate 2030. As sancoes ocidentais aceleraram o desenvolvimento domestico de chips de IA e infraestrutura de nuvem soberana.</p>
+    </article>
+    <article class="card">
+      <h2>Ecossistema de IA do Brasil</h2>
+      <p>O Brasil lidera a America Latina em regulamentacao de IA, tendo aprovado um marco abrangente em 2024. A IA esta transformando a agricultura de precisao e fintech, com pontuacao de credito alcancando mais de 200 milhoes de cidadaos sem conta bancaria. Modelos de IA em lingua portuguesa sao um foco crescente.</p>
+    </article>
+    <article class="card">
+      <h2>Cooperacao BRICS em IA</h2>
+      <p>A Alianca de Pesquisa em IA BRICS reune nacoes membros para pesquisa conjunta em agricultura, saude e modelagem climatica. Uma Carta de Etica de IA aborda soberania de dados e governanca transfronteirica, enquanto modelos de IA multilingues atendem a todos os idiomas BRICS.</p>
+    </article>
+    <article class="card">
+      <h2>Investimento e Talento em IA</h2>
+      <p>A China forma 500.000 engenheiros de IA anualmente. Startups de IA da India atraem US$ 15 bilhoes em financiamento anual. O capital de risco flui para a IA BRICS em ritmo recorde, enquanto a fuga de cerebros continua sendo um desafio para pesquisadores de primeira linha.</p>
+    </article>
+  </div>
+
+  <div class="ad-slot">Espaco Publicitario - Google AdSense</div>
+
+  <AiQuiz lang="pt" />
+
+  <div class="ad-slot">Ad Space</div>
+
+  <WeeklyNews lang="pt" />
+
+  <div class="ad-slot">Ad Space</div>
+</BaseLayout>
+
+<style>
+  .bb-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: -40px -20px 0;
+    padding: 0;
+  }
+  .bb-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('/images/bricsbrother.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .bb-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0,0,0,.55) 0%,
+      rgba(0,0,0,.7) 50%,
+      rgba(0,0,0,.85) 100%
+    );
+  }
+  .bb-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    padding: 40px 24px;
+  }
+  .bb-title {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 20px rgba(0,0,0,.5);
+    letter-spacing: -.02em;
+    line-height: 1.1;
+  }
+  .bb-tagline {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: rgba(255,255,255,.95);
+    margin-bottom: 16px;
+    text-shadow: 0 2px 10px rgba(0,0,0,.4);
+  }
+  .bb-lead {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,.8);
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+    text-shadow: 0 1px 6px rgba(0,0,0,.3);
+  }
+  @media (max-width: 640px) {
+    .bb-title { font-size: 2.4rem; }
+    .bb-tagline { font-size: 1.1rem; }
+    .bb-lead { font-size: 1rem; }
+  }
+</style>

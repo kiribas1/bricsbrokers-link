@@ -1,0 +1,78 @@
+{
+  "week": "2026-W27",
+  "generated": "2026-06-29",
+  "items": {
+    "en": [
+      { "title": "China's DeepSeek-R2 Tops Global AI Benchmarks", "summary": "DeepSeek's latest reasoning model outperforms competitors on math and coding benchmarks, cementing China's position in the open-source AI race." },
+      { "title": "India Launches $1.2B National AI Mission", "summary": "The Indian government rolls out dedicated AI compute infrastructure with 10,000+ GPU clusters across IIT campuses nationwide." },
+      { "title": "Russia's Sber Unveils GigaChat 3.0 with Multilingual BRICS Support", "summary": "Sber's latest AI model adds native support for all BRICS languages, targeting enterprise customers across member nations." },
+      { "title": "Brazil Passes Comprehensive AI Regulation Framework", "summary": "Brazil becomes the first BRICS nation with a complete AI governance law covering bias, transparency, and accountability requirements." },
+      { "title": "BRICS AI Research Alliance Formed at Delhi Summit", "summary": "Five founding members establish joint AI research centers focused on agriculture, healthcare, and climate modeling." },
+      { "title": "Baidu's ERNIE 5.0 Powers China's Smart City Rollout", "summary": "Over 200 Chinese cities now use ERNIE-based AI systems for traffic management, energy optimization, and public services." },
+      { "title": "India's AI Startup Ecosystem Hits $15B in Annual Funding", "summary": "Indian AI startups attract record venture capital as companies like Krutrim and Sarvam AI scale their language models." },
+      { "title": "Russia Accelerates Domestic AI Chip Development Under Sanctions", "summary": "Baikal Electronics and MCST unveil new AI accelerator chips designed to reduce dependence on Western semiconductor imports." },
+      { "title": "BRICS Nations Agree on AI Ethics Charter", "summary": "Member states sign framework addressing AI safety, data sovereignty, and cross-border AI governance at ministerial meeting." },
+      { "title": "China Trains 500,000 AI Engineers Annually Through National Program", "summary": "China's AI talent pipeline produces half a million specialized engineers yearly, far outpacing other nations in raw numbers." }
+    ],
+    "es": [
+      { "title": "DeepSeek-R2 de China lidera los benchmarks globales de IA", "summary": "El ultimo modelo de razonamiento de DeepSeek supera a los competidores en matematicas y programacion, consolidando la posicion de China en la carrera de IA de codigo abierto." },
+      { "title": "India lanza Mision Nacional de IA de $1.200 millones", "summary": "El gobierno indio implementa infraestructura de computo de IA dedicada con mas de 10.000 clusters GPU en campus IIT." },
+      { "title": "Sber de Rusia presenta GigaChat 3.0 con soporte multilingue BRICS", "summary": "El ultimo modelo de IA de Sber agrega soporte nativo para todos los idiomas BRICS, dirigido a clientes empresariales." },
+      { "title": "Brasil aprueba marco regulatorio integral de IA", "summary": "Brasil se convierte en la primera nacion BRICS con una ley completa de gobernanza de IA que cubre sesgo, transparencia y responsabilidad." },
+      { "title": "Alianza de Investigacion en IA BRICS formada en la Cumbre de Delhi", "summary": "Los cinco miembros fundadores establecen centros de investigacion conjuntos enfocados en agricultura, salud y modelado climatico." },
+      { "title": "ERNIE 5.0 de Baidu impulsa las ciudades inteligentes de China", "summary": "Mas de 200 ciudades chinas usan sistemas de IA basados en ERNIE para gestion del trafico y servicios publicos." },
+      { "title": "El ecosistema de startups de IA de India alcanza $15.000M en financiamiento anual", "summary": "Las startups de IA indias atraen capital de riesgo record mientras empresas como Krutrim y Sarvam AI escalan sus modelos." },
+      { "title": "Rusia acelera el desarrollo domestico de chips de IA bajo sanciones", "summary": "Baikal Electronics y MCST presentan nuevos chips aceleradores de IA para reducir la dependencia de importaciones occidentales." },
+      { "title": "Naciones BRICS acuerdan Carta de Etica de IA", "summary": "Los estados miembros firman un marco que aborda seguridad de IA, soberania de datos y gobernanza transfronteriza." },
+      { "title": "China forma 500.000 ingenieros de IA anualmente", "summary": "El programa nacional de talento de IA de China produce medio millon de ingenieros especializados al ano." }
+    ],
+    "zh": [
+      { "title": "中国DeepSeek-R2领跑全球AI基准测试", "summary": "DeepSeek最新推理模型在数学和编程基准测试中超越竞争对手,巩固了中国在开源AI竞赛中的地位。" },
+      { "title": "印度启动12亿美元国家AI使命", "summary": "印度政府在全国IIT校园部署专用AI计算基础设施,包含10000多个GPU集群。" },
+      { "title": "俄罗斯Sber发布支持金砖多语言的GigaChat 3.0", "summary": "Sber最新AI模型原生支持所有金砖国家语言,面向成员国企业客户。" },
+      { "title": "巴西通过全面的AI监管框架", "summary": "巴西成为首个拥有完整AI治理法律的金砖国家,涵盖偏见、透明度和问责要求。" },
+      { "title": "金砖AI研究联盟在德里峰会成立", "summary": "五个创始成员国建立联合AI研究中心,专注于农业、医疗和气候建模。" },
+      { "title": "百度文心4.0驱动中国智慧城市建设", "summary": "超过200个中国城市使用基于文心的AI系统进行交通管理、能源优化和公共服务。" },
+      { "title": "印度AI创业生态年度融资达150亿美元", "summary": "印度AI初创企业吸引创纪录的风险投资,Krutrim和Sarvam AI等公司扩展其语言模型。" },
+      { "title": "俄罗斯在制裁下加速国产AI芯片研发", "summary": "贝加尔电子和MCST推出新型AI加速芯片,旨在减少对西方半导体进口的依赖。" },
+      { "title": "金砖国家就AI伦理宪章达成一致", "summary": "成员国在部长级会议上签署涵盖AI安全、数据主权和跨境AI治理的框架。" },
+      { "title": "中国每年培养50万AI工程师", "summary": "中国的AI人才培养计划每年产出50万名专业工程师,在数量上远超其他国家。" }
+    ],
+    "ru": [
+      { "title": "DeepSeek-R2 из Китая возглавляет мировые бенчмарки ИИ", "summary": "Новейшая модель рассуждений DeepSeek превосходит конкурентов в математике и программировании, укрепляя позиции Китая в гонке открытого ИИ." },
+      { "title": "Индия запускает национальную миссию ИИ на $1,2 млрд", "summary": "Правительство Индии развёртывает специализированную инфраструктуру ИИ с более чем 10 000 GPU-кластерами в кампусах IIT." },
+      { "title": "Сбер представляет GigaChat 3.0 с поддержкой языков БРИКС", "summary": "Новейшая ИИ-модель Сбера добавляет нативную поддержку всех языков БРИКС для корпоративных клиентов." },
+      { "title": "Бразилия принимает комплексную нормативную базу ИИ", "summary": "Бразилия становится первой страной БРИКС с полным законом об управлении ИИ, охватывающим предвзятость и прозрачность." },
+      { "title": "Исследовательский альянс БРИКС по ИИ создан на саммите в Дели", "summary": "Пять государств-основателей создают совместные исследовательские центры ИИ в области сельского хозяйства и здравоохранения." },
+      { "title": "ERNIE 5.0 от Baidu обеспечивает умные города Китая", "summary": "Более 200 китайских городов используют ИИ-системы на базе ERNIE для управления трафиком и госуслуг." },
+      { "title": "Экосистема ИИ-стартапов Индии достигла $15 млрд годового финансирования", "summary": "Индийские ИИ-стартапы привлекают рекордный венчурный капитал, масштабируя языковые модели." },
+      { "title": "Россия ускоряет разработку отечественных ИИ-чипов на фоне санкций", "summary": "Байкал Электроникс и МЦСТ представляют новые ИИ-ускорители для снижения зависимости от западного импорта." },
+      { "title": "Страны БРИКС согласовали Хартию этики ИИ", "summary": "Государства-члены подписывают рамочное соглашение по безопасности ИИ, суверенитету данных и трансграничному управлению." },
+      { "title": "Китай готовит 500 000 ИИ-инженеров ежегодно", "summary": "Национальная программа подготовки кадров Китая выпускает полмиллиона специализированных инженеров в год." }
+    ],
+    "pt": [
+      { "title": "DeepSeek-R2 da China lidera benchmarks globais de IA", "summary": "O mais recente modelo de raciocinio da DeepSeek supera concorrentes em matematica e programacao, consolidando a posicao da China na corrida de IA de codigo aberto." },
+      { "title": "India lanca Missao Nacional de IA de US$ 1,2 bilhao", "summary": "O governo indiano implementa infraestrutura de computacao de IA dedicada com mais de 10.000 clusters GPU em campi IIT." },
+      { "title": "Sber da Russia apresenta GigaChat 3.0 com suporte multilingue BRICS", "summary": "O mais recente modelo de IA da Sber adiciona suporte nativo para todos os idiomas BRICS, visando clientes empresariais." },
+      { "title": "Brasil aprova marco regulatorio abrangente de IA", "summary": "O Brasil se torna a primeira nacao BRICS com uma lei completa de governanca de IA cobrindo vies, transparencia e responsabilidade." },
+      { "title": "Alianca de Pesquisa em IA BRICS formada na Cupula de Delhi", "summary": "Cinco membros fundadores estabelecem centros de pesquisa conjuntos focados em agricultura, saude e modelagem climatica." },
+      { "title": "ERNIE 5.0 da Baidu impulsiona cidades inteligentes da China", "summary": "Mais de 200 cidades chinesas usam sistemas de IA baseados em ERNIE para gestao de trafego e servicos publicos." },
+      { "title": "Ecossistema de startups de IA da India atinge US$ 15 bilhoes em financiamento anual", "summary": "Startups indianas de IA atraem capital de risco recorde enquanto empresas como Krutrim e Sarvam AI escalam seus modelos." },
+      { "title": "Russia acelera desenvolvimento domestico de chips de IA sob sancoes", "summary": "Baikal Electronics e MCST apresentam novos chips aceleradores de IA para reduzir dependencia de importacoes ocidentais." },
+      { "title": "Nacoes BRICS concordam com Carta de Etica de IA", "summary": "Estados membros assinam framework abordando seguranca de IA, soberania de dados e governanca transfronteirica." },
+      { "title": "China forma 500.000 engenheiros de IA anualmente", "summary": "O programa nacional de talentos de IA da China produz meio milhao de engenheiros especializados por ano." }
+    ],
+    "ar": [
+      { "title": "DeepSeek-R2 الصيني يتصدر معايير الذكاء الاصطناعي العالمية", "summary": "احدث نموذج استدلال من DeepSeek يتفوق على المنافسين في الرياضيات والبرمجة مما يعزز مكانة الصين في سباق الذكاء الاصطناعي مفتوح المصدر." },
+      { "title": "الهند تطلق مهمة وطنية للذكاء الاصطناعي بقيمة 1.2 مليار دولار", "summary": "الحكومة الهندية تنشر بنية تحتية مخصصة لحوسبة الذكاء الاصطناعي مع اكثر من 10000 مجموعة GPU في حرم IIT." },
+      { "title": "سبير الروسي يكشف عن GigaChat 3.0 بدعم متعدد اللغات لبريكس", "summary": "احدث نموذج ذكاء اصطناعي من سبير يضيف دعما اصليا لجميع لغات بريكس مستهدفا العملاء المؤسسيين." },
+      { "title": "البرازيل تمرر اطارا تنظيميا شاملا للذكاء الاصطناعي", "summary": "البرازيل تصبح اول دولة بريكس لديها قانون كامل لحوكمة الذكاء الاصطناعي يغطي التحيز والشفافية والمساءلة." },
+      { "title": "تشكيل تحالف ابحاث الذكاء الاصطناعي لبريكس في قمة دلهي", "summary": "خمس دول مؤسسة تنشئ مراكز بحث مشتركة للذكاء الاصطناعي تركز على الزراعة والرعاية الصحية ونمذجة المناخ." },
+      { "title": "ERNIE 5.0 من بايدو يدعم المدن الذكية في الصين", "summary": "اكثر من 200 مدينة صينية تستخدم انظمة ذكاء اصطناعي مبنية على ERNIE لادارة حركة المرور والخدمات العامة." },
+      { "title": "منظومة شركات الذكاء الاصطناعي الناشئة في الهند تصل الى 15 مليار دولار تمويل سنوي", "summary": "الشركات الهندية الناشئة في الذكاء الاصطناعي تجذب رأس مال مخاطر قياسيا مع توسع شركات مثل Krutrim وSarvam AI." },
+      { "title": "روسيا تسرع تطوير رقائق الذكاء الاصطناعي المحلية تحت العقوبات", "summary": "بايكال الكترونيكس وMCST تكشفان عن رقائق تسريع ذكاء اصطناعي جديدة لتقليل الاعتماد على واردات اشباه الموصلات الغربية." },
+      { "title": "دول بريكس تتفق على ميثاق اخلاقيات الذكاء الاصطناعي", "summary": "الدول الاعضاء توقع اطارا يتناول سلامة الذكاء الاصطناعي وسيادة البيانات والحوكمة العابرة للحدود." },
+      { "title": "الصين تدرب 500 الف مهندس ذكاء اصطناعي سنويا", "summary": "برنامج المواهب الوطني للذكاء الاصطناعي في الصين ينتج نصف مليون مهندس متخصص سنويا متفوقا بفارق كبير على الدول الاخرى." }
+    ]
+  }
+}

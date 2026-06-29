@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AiQuiz from '../../components/AiQuiz.astro';
+import WeeklyNews from '../../components/WeeklyNews.astro';
+---
+
+<BaseLayout
+  title="AI in the BRICS | Artificial Intelligence Strategies Across BRICS Nations"
+  description="Explore how BRICS countries are shaping the future of artificial intelligence — strategies, companies, regulations, investments, and the AI race between China, India, Russia, Brazil, and South Africa."
+  lang="en"
+>
+  <Fragment slot="logo">AI in the BRICS</Fragment>
+  <Fragment slot="footer-name">AI in the BRICS — Artificial Intelligence in BRICS Nations</Fragment>
+
+  <section class="bb-hero">
+    <div class="bb-hero-bg"></div>
+    <div class="bb-hero-overlay"></div>
+    <div class="bb-hero-content">
+      <h1 class="bb-title">AI in the BRICS</h1>
+      <p class="bb-tagline">How BRICS nations are shaping the future of Artificial Intelligence</p>
+      <p class="bb-lead">From DeepSeek to GigaChat, from Bangalore's AI startups to Beijing's compute clusters — BRICS countries are building sovereign AI ecosystems that challenge Western dominance. Explore the strategies, companies, and competition driving this transformation.</p>
+    </div>
+  </section>
+
+  <div class="ad-slot">Ad Space - Google AdSense</div>
+
+  <div class="card-grid">
+    <article class="card">
+      <h2>China's AI Dominance</h2>
+      <p>Home to Baidu, Alibaba, Tencent, and DeepSeek, China leads BRICS in AI research and deployment. Government-backed AI plans, massive compute investments, domestic AI chip development, and strict regulation make China the AI powerhouse of the Global South.</p>
+    </article>
+    <article class="card">
+      <h2>India's AI Boom</h2>
+      <p>The world's largest IT services industry is pivoting hard toward AI. The Digital India AI Mission, a thriving startup ecosystem with companies like Krutrim and Sarvam AI, and a massive talent pipeline from IIT institutions are fueling India's AI ambitions.</p>
+    </article>
+    <article class="card">
+      <h2>Russia's AI Strategy</h2>
+      <p>Led by Yandex and Sber's GigaChat, Russia pursues a national AI strategy targeting top-5 global standing by 2030. Western sanctions have accelerated domestic AI chip development and sovereign cloud infrastructure, creating a self-reliant AI ecosystem.</p>
+    </article>
+    <article class="card">
+      <h2>Brazil's AI Ecosystem</h2>
+      <p>Brazil leads Latin America in AI regulation, having passed a comprehensive framework in 2024. AI is transforming precision agriculture and fintech, with credit scoring reaching 200+ million unbanked citizens. Portuguese-language AI models are a growing focus.</p>
+    </article>
+    <article class="card">
+      <h2>BRICS AI Cooperation</h2>
+      <p>The BRICS AI Research Alliance brings member nations together for joint research in agriculture, healthcare, and climate modeling. An AI Ethics Charter addresses data sovereignty and cross-border governance, while multilingual AI models serve all BRICS languages.</p>
+    </article>
+    <article class="card">
+      <h2>AI Investment & Talent</h2>
+      <p>China trains 500,000 AI engineers annually. India's AI startups attract $15B in yearly funding. VC money flows into BRICS AI at record rates, while brain drain remains a challenge as top researchers balance opportunities between BRICS nations and the West.</p>
+    </article>
+  </div>
+
+  <div class="ad-slot">Ad Space - Google AdSense</div>
+
+  <AiQuiz lang="en" />
+
+  <div class="ad-slot">Ad Space</div>
+
+  <WeeklyNews lang="en" />
+
+  <div class="ad-slot">Ad Space</div>
+</BaseLayout>
+
+<style>
+  .bb-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: -40px -20px 0;
+    padding: 0;
+  }
+  .bb-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('/images/bricsbrother.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .bb-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0,0,0,.55) 0%,
+      rgba(0,0,0,.7) 50%,
+      rgba(0,0,0,.85) 100%
+    );
+  }
+  .bb-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    padding: 40px 24px;
+  }
+  .bb-title {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 20px rgba(0,0,0,.5);
+    letter-spacing: -.02em;
+    line-height: 1.1;
+  }
+  .bb-tagline {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: rgba(255,255,255,.95);
+    margin-bottom: 16px;
+    text-shadow: 0 2px 10px rgba(0,0,0,.4);
+  }
+  .bb-lead {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,.8);
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+    text-shadow: 0 1px 6px rgba(0,0,0,.3);
+  }
+  @media (max-width: 640px) {
+    .bb-title { font-size: 2.4rem; }
+    .bb-tagline { font-size: 1.1rem; }
+    .bb-lead { font-size: 1rem; }
+  }
+</style>
